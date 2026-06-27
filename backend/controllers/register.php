@@ -22,7 +22,7 @@ if (strlen($password) < 6) {
 $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
 try {
-    $stmt = $pdo->prepare("INSERT INTO users (email, password) VALUES (?, ?)");
+    $stmt = $pdo->prepare("INSERT INTO users (email, password_hash) VALUES (?, ?)");
     $stmt->execute([$email, $hashed_password]);
     $new_user_id = $pdo->lastInsertId();
     http_response_code(201);
