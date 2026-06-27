@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
-require 'db_connect.php';
+require '../config/db_connect.php';
 $input = json_decode(file_get_contents('php://input'), true);
 
 if (!isset($input['user_id']) || !isset($input['auction_id']) || !isset($input['bid_amount'])) {
